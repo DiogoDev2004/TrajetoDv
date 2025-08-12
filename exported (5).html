@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diogo Dev — Contato & Doação</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1724;
+      --bg2:#1a1f3a;
+      --accent1:#ff0077;
+      --accent2:#00e0ff;
+      --muted:#9aa4b2;
+      --glass:rgba(255,255,255,0.04);
+      --radius:14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(270deg, var(--bg1), var(--bg2), #1a002f);
+      background-size: 400% 400%;
+      animation: bgMove 8s ease infinite;
+      color:#e6eef8;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      overflow:hidden;
+    }
+    @keyframes bgMove {
+      0% { background-position:0% 50%; }
+      50% { background-position:100% 50%; }
+      100% { background-position:0% 50%; }
+    }
+
+    /* partículas no fundo */
+    .particles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particles span {
+      position: absolute;
+      display: block;
+      width: 4px; height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) scale(1); opacity: 1; }
+      100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    }
+
+    .card{
+      position: relative;
+      z-index: 1;
+      width:100%;
+      max-width:1100px;
+      background:rgba(255,255,255,0.05);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 0 40px var(--accent1), 0 0 80px var(--accent2);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:20px;
+      align-items:center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 20px var(--accent1), 0 0 40px var(--accent2); }
+      to { box-shadow: 0 0 40px var(--accent2), 0 0 80px var(--accent1); }
+    }
+
+    .left{ padding:22px; }
+    .brand{ display:flex; gap:16px; align-items:center; }
+    .logo{
+      width:84px; height:84px; border-radius:16px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      font-weight:900; font-size:26px; color:white;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 20px var(--accent1);
+    }
+    @keyframes pulse {
+      0%,100%{ transform: scale(1); box-shadow: 0 0 20px var(--accent1); }
+      50%{ transform: scale(1.1); box-shadow: 0 0 30px var(--accent2); }
+    }
+    h1{ margin:0 0 6px 0; font-size:32px; text-shadow: 0 0 10px var(--accent2); }
+    p.lead{ margin:6px 0 18px 0; color:var(--muted); font-size:15px; }
+
+    .info{ display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
+    .pill{
+      background:var(--glass); padding:10px 12px; border-radius:12px;
+      color:var(--muted); font-size:14px;
+    }
+
+    .right{
+      display:flex; flex-direction:column; gap:12px;
+      align-items:center; justify-content:center;
+    }
+    .anime-img{
+      width:100%;
+      border-radius:12px;
+      box-shadow:0 0 30px var(--accent1), 0 0 50px var(--accent2);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-8px); }
+    }
+
+    .phone-big{ font-weight:700; font-size:20px; color:#fff; }
+    .cta{ width:100%; display:flex; gap:12px; margin-top:8px; }
+    .btn{
+      flex:1; padding:12px 14px; border-radius:10px; border:0;
+      font-weight:700; cursor:pointer;
+      text-decoration:none; transition: transform 0.2s ease;
+    }
+    .btn:hover { transform: scale(1.05); }
+    .btn-primary{ background: linear-gradient(90deg,var(--accent1),var(--accent2)); color:white; }
+    .btn-outline{ background:transparent; border:1px solid rgba(255,255,255,0.3); color:var(--muted); }
+
+    footer{
+      grid-column:1/-1; display:flex; justify-content:space-between;
+      color:var(--muted); font-size:13px; padding-top:10px;
+    }
+
+    /* modal */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(0,0,0,0.7);
+      display:none; align-items:center; justify-content:center;
+      z-index:60; padding:24px;
+    }
+    .modal{
+      background:#0f1724; border-radius:12px; padding:18px;
+      width:100%; max-width:420px; color:#eaf2ff;
+    }
+    .modal img.qr{ width:260px; height:260px; display:block; margin:8px auto; background:white; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <!-- partículas -->
+  <div class="particles" id="particles"></div>
+
+  <main class="card">
+    <div class="left">
+      <div class="brand">
+        <div class="logo">DD</div>
+        <div>
+          <h1>Diogo Dev</h1>
+          <p class="lead">Desenvolvimento web e apps — Apoie via Pix 💚</p>
+          <div class="info">
+            <div class="pill">📞 <a href="tel:+5583999371072" style="color:inherit;">83 99937-1072</a></div>
+            <div class="pill">💸 Pix: <strong id="pixKey">83998604290</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="right">
+      <img src="https://media.tenor.com/2roX3uxz_68AAAAC/anime-girl.gif" alt="Anime" class="anime-img">
+      <div class="phone-big">83 99937-1072</div>
+      <div class="cta">
+        <a class="btn btn-primary" href="tel:+5583999371072">📞 Ligar</a>
+        <button type="button" class="btn btn-outline" id="donateBtn">💚 Pix</button>
+      </div>
+    </aside>
+
+    <footer>
+      <div>© <strong>Diogo Dev</strong></div>
+      <div>Pix: <strong id="pixKeyFooter">83998604290</strong></div>
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3>Doação via Pix</h3>
+      <p>Chave: <strong>83998604290</strong></p>
+      <img class="qr" id="qrImg">
+      <button type="button" class="btn btn-primary" id="copyPix">📋 Copiar</button>
+    </div>
+  </div>
+
+  <script>
+    const pixKey = "83998604290";
+    document.getElementById('pixKey').textContent = pixKey;
+    document.getElementById('pixKeyFooter').textContent = pixKey;
+    document.getElementById('qrImg').src = "https://chart.googleapis.com/chart?cht=qr&chs=400x400&chl=" + encodeURIComponent(pixKey);
+
+    const donateBtn = document.getElementById('donateBtn');
+    const backdrop = document.getElementById('modalBackdrop');
+    const copyBtn = document.getElementById('copyPix');
+
+    donateBtn.addEventListener('click', () => { backdrop.style.display = 'flex'; });
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.style.display = 'none'; });
+    copyBtn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pixKey);
+      copyBtn.textContent = "✅ Copiado";
+      setTimeout(() => copyBtn.textContent = "📋 Copiar", 2000);
+    });
+
+    // Criar partículas
+    const particlesContainer = document.getElementById('particles');
+    for(let i=0; i<50; i++){
+      const span = document.createElement('span');
+      span.style.left = Math.random()*100 + '%';
+      span.style.top = Math.random()*-100 + 'px';
+      span.style.animationDuration = (3 + Math.random()*5) + 's';
+      span.style.animationDelay = Math.random()*5 + 's';
+      particlesContainer.appendChild(span);
+    }
+  </script>
+</body>
+</html>
